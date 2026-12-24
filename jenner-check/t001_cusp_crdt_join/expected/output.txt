@@ -1,0 +1,12 @@
+                                                   The Jenner System             17:16 Thursday, December 24, 2026     1
+
+                                                                                  cases_    deaths_
+                     Obs    state         postcode      clschool      stayhome     total     total
+
+                      1     Alaska           AK       03/16/2020    03/28/2020       400        10
+                      2     Alabama          AL       03/19/2020    04/04/2020      9000       400
+                      3     Arizona          AZ       03/16/2020    03/31/2020     20000       900
+                      4     California       CA                .    03/19/2020     90000      3500
+                      5     Colorado         CO       03/23/2020    03/26/2020     12000       700
+                      6     Arkansas         AR       03/17/2020             .         .         .
+

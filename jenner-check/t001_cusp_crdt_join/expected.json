@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-12-24T17:16:00Z",
+  "_captured_run_id": "r_7a4d37841b6b4570985c498b560c408c",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.CUSP has 6 observations and 4 variables.",
+    "NOTE: Table WORK.CRDT_CUSP created, with 6 rows and 6 columns.",
+    "NOTE: There were 6 observations read from the data set WORK.CRDT_CUSP."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "Variable state already exists on file WORK.CRDT_CUSP."
+    ]
+  }
+}

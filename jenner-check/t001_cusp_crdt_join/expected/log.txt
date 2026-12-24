@@ -1,0 +1,71 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Sample rows stand in for the CUSP workbook and the CRDT csv that the
+5             original proc import steps read; the cleanup and join are the original code. */
+6          data cusptemp;
+7            length state $20 postcode $2;
+8            input state & $20. postcode $ clschool :mmddyy10. stayhome :mmddyy10.;
+9            format clschool stayhome mmddyy10.;
+10           datalines;
+18         ;
+19         run;
+
+NOTE: The data set WORK.CUSPTEMP has 7 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         data CRDT;
+22           input state $ cases_total deaths_total;
+23           datalines;
+29         ;
+30         run;
+
+NOTE: The data set WORK.CRDT has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31
+32         data cusp;
+33         set cusptemp;
+34         if state ne '';
+35         run;
+
+NOTE: There were 7 observations read from the data set WORK.CUSPTEMP.
+NOTE: The data set WORK.CUSP has 6 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36
+37         proc sql;
+38         create table CRDT_CUSP as
+39         select a.*,b.*
+40         from cusp a left join CRDT b
+41         on a.POSTCODE=b.STATE
+42         ;
+WARNING: Variable state already exists on file WORK.CRDT_CUSP.
+NOTE: Table WORK.CRDT_CUSP created, with 6 rows and 6 columns.
+43         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+44
+45         proc print data=CRDT_CUSP;
+46         run;
+
+NOTE: There were 6 observations read from the data set WORK.CRDT_CUSP.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
